@@ -1,14 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-     <section id="home">
-   
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nekesa Priscilla | Professional Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Nekesa Priscilla | Contact Information</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ebebf7;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #b5b7b9;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            color: white;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* Contact Details Container */
+        .contact-container {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .contact-container h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #b5b7b9;
+            padding-bottom: 10px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .info-row i {
+            font-size: 1.3rem;
+            color: #3498db;
+            width: 40px;
+        }
+
+        .info-row strong {
+            color: #33475b;
+            width: 140px;
+        }
+
+        .info-row span {
+            color: #555;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #33475b;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer-location {
+            font-size: 0.9rem;
+            color: #b3b3b3;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #5ba4d5;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .info-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .info-row i { display: none; }
+        }
+    </style>
 </head>
 <body>
 
@@ -17,6 +146,7 @@
             <div class="logo">NP</div>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About Me</a></li>
                 <li><a href="edu.html">Education</a></li>
                 <li><a href="hob.html">Hobbies</a></li>
                 <li><a href="business.html">Business</a></li>
@@ -25,8 +155,43 @@
         </nav>
     </header>
 
-     <h2>Personal Information</h2>
-    <p><strong>Name:</strong> Nekesa Priscilla</p>
-    <p><strong>Date of Birth:</strong> 24/10/1999</p>
-    <p><strong>Phone:</strong> +256787846903</p>
-    <p><strong>Email:</strong> nekpriscilla@gmail.com</p>
+    <main class="contact-container">
+        <h2>Personal Information</h2>
+        
+        <div class="info-row">
+            <i class="fas fa-user"></i>
+            <strong>Name:</strong>
+            <span>Nekesa Priscilla</span>
+        </div>
+
+        <div class="info-row">
+            <i class="fas fa-birthday-cake"></i>
+            <strong>Date of Birth:</strong>
+            <span>24/10/1999</span>
+        </div>
+
+        <div class="info-row">
+            <i class="fas fa-phone-alt"></i>
+            <strong>Phone:</strong>
+            <span>+256787846903</span>
+        </div>
+
+        <div class="info-row">
+            <i class="fas fa-envelope"></i>
+            <strong>Email:</strong>
+            <span>nekpriscilla@gmail.com</span>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Priscilla Nekesa. All rights reserved.</p>
+        <p class="footer-location">Location: Mbale City | WhatsApp: +256787846903</p>
+        <div class="footer-links">
+            <a href="#">Facebook</a> | 
+            <a href="#">Twitter</a> | 
+            <a href="#">LinkedIn</a>
+        </div>
+    </footer>
+
+</body>
+</html>
