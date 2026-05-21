@@ -1,13 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-     <section id="home">
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nekesa Priscilla | Professional Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Nekesa Priscilla | Education & Experience</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Integrated CSS Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ebebf7;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #b5b7b9;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            color: white;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* Main Containers */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #b5b7b9;
+            padding-bottom: 8px;
+            font-size: 1.8rem;
+        }
+
+        /* Objective Section */
+        .objective-section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        /* Education Grid */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .edu-card {
+            background: #fff;
+            border-left: 5px solid #2c3e50;
+            padding: 22px;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .edu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .edu-header h3 {
+            font-size: 1.15rem;
+            color: #2c3e50;
+        }
+
+        .year {
+            background: #3498db;
+            color: white;
+            padding: 2px 8px;
+            font-size: 0.85rem;
+            border-radius: 3px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .qualification {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .description {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* Career & Timeline Styles */
+        .experience-section {
+            margin-bottom: 40px;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .exp-header h3 {
+            color: #33475b;
+        }
+
+        .date {
+            color: #666;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        .location {
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item ul, .custom-exp-card ul {
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+
+        .timeline-item li, .custom-exp-card li {
+            margin-bottom: 6px;
+        }
+
+        /* Work Experience Mini Cards */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: #33475b;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        /* Custom Highlight Blocks */
+        .custom-exp-card {
+            background: white; 
+            padding: 25px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05); 
+            margin-bottom: 20px;
+        }
+
+        /* Language Table Layout */
+        .languages {
+            margin-bottom: 40px;
+        }
+
+        .language-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .language-table th, .language-table td {
+            padding: 14px 20px;
+            text-align: left;
+        }
+
+        .language-table th {
+            background-color: #33475b;
+            color: white;
+            font-weight: 600;
+        }
+
+        .language-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .language-table tr:border-bottom {
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Trainings Section */
+        .extra-trainings {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .extra-trainings h3 {
+            color: #33475b;
+            margin-bottom: 15px;
+        }
+
+        .training-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .training-tags span {
+            background: #e1f0fa;
+            color: #2b6cb0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #33475b;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer-location {
+            font-size: 0.9rem;
+            color: #b3b3b3;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #5ba4d5;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .edu-header, .exp-header { flex-direction: column; align-items: flex-start; }
+            .year { margin-top: 5px; }
+        }
+    </style>
 </head>
 <body>
 
@@ -16,6 +320,7 @@
             <div class="logo">NP</div>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About Me</a></li>
                 <li><a href="edu.html">Education</a></li>
                 <li><a href="hob.html">Hobbies</a></li>
                 <li><a href="business.html">Business</a></li>
@@ -23,212 +328,180 @@
             </ul>
         </nav>
     </header>
-     <section id="education" class="education-section">
+
     <div class="container">
-        <h2>Education & Qualifications</h2>
         
-        <div class="education-grid">
-            <div class="edu-card">
-                <div class="edu-header">
-                    <h3>Islamic University in Uganda</h3>
-                    <span class="year">2020 – 2024</span>
-                </div>
-                <p class="qualification">Bachelor of Laws (LLB)</p>
-                <p class="description"><strong></strong>.</p>
-            </div>
-
-            <div class="edu-card">
-                <div class="edu-header">
-                    <h3>Mbale Secondary School</h3>
-                    <span class="year">2018 – 2019</span>
-                </div>
-                <p class="qualification">Uganda Advanced Certificate of Education (UACE)</p>
-                <p class="description">History, Entrepreneurship, C.R.E, and Subsidiary ICT.</p>
-            </div>
-
-            <div class="edu-card">
-                <div class="edu-header">
-                    <h3>Muyembe High School</h3>
-                    <span class="year">2014 – 2017</span>
-                </div>
-                <p class="qualification">Uganda Certificate of Education (UCE)</p>
-            </div>
-        </div>
-        <section id="experience" class="experience-section">
-    <div class="container">
-        <h2>Career History</h2>
-
-        <div class="timeline-item">
-            <div class="timeline-content">
-                <div class="exp-header">
-                    <h3>Volunteer legal Assistant</h3>
-                    <span class="date">July 2025 – March 2026</span>
-                </div>
-                <p class="location">Bulambuli Chief Magistrate’s Court</p>
-                <ul>
-                    <li>Gained hands -hands on exprience in legal procedures,documentation, court operations and client interaction while supporting admnistrative and legal activities. </li>
-                    <li>Developed strong communication, professionalism,and Legal research skills within a court environment</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="timeline-item">
-            <div class="timeline-content">
-                <div class="exp-header">
-                    <h3>Legal Administrative Volunteer</h3>
-                    <span class="date">June 2025 – April 2026</span>
-                </div>
-                <p class="location">Bulambuli Chief Magistrate’s Court</p>
-                <ul>
-                    <li>Coordinated daily front-office operations and supported court sessions.</li>
-                    <li>Managed sensitive legal documentation with high accuracy.</li>
-                    <li>Performed high-level data entry and appointment scheduling.</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="timeline-item">
-            <div class="timeline-content">
-                <div class="exp-header">
-                    <h3>Computer Instructor & Mentor</h3>
-                    <span class="date">5-Year Practical Experience</span>
-                </div>
-                <p class="location">The Navigators Uganda</p>
-                <ul>
-                    <li>Trained community members in Microsoft Office Suite and digital literacy.</li>
-                    <li>Developed curricula for Income Generation Activities (IGA).</li>
-                    <li>Mentored participants in leadership and communication skills.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
-<section id="languages" class="languages">
-    <div class="container">
-        <h2>Language Proficiency</h2>
-        <table class="language-table">
-            <thead>
-                <tr>
-                    <th>Language</th>
-                    <th>Spoken Proficiency</th>
-                    <th>Written Proficiency</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>English</td><td>Fluent</td><td>Excellent</td></tr>
-                <tr><td>Lugisu</td><td>Fluent</td><td>Excellent</td></tr>
-                <tr><td>Kiswahili</td><td>Good</td><td>Good</td></tr>
-                <tr><td>Luganda</td><td>Good</td><td>Good</td></tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-
-
+        <section class="objective-section">
             <h2>Career Objective</h2>
-    <p>To build a successful professional career where I can apply my legal knowledge, advocacy, research, and digital skills to contribute effectively to organizational growth and community development.</p>
-</section>
+            <p>To build a successful professional career where I can apply my legal knowledge, advocacy, research, and digital skills to contribute effectively to organizational growth and community development.</p>
+        </section>
 
-<!-- Legal & Administrative Experience -->
-<div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; border-left: 5px solid #33475b;">
-    <h3 style="margin-top: 0; color: #33475b;">Legal Administrative Volunteer</h3>
-    <p><strong>Bulambuli Chief Magistrate’s Court</strong></p>
-    <p style="color: #666; font-style: italic;">22 June 2025 – 03 April 2026</p>
-    <ul style="line-height: 1.8;">
-        <li><strong>Court Operations:</strong> Coordinated daily front-office operations and supported the smooth execution of court sessions and meetings.</li>
-        <li><strong>Case Management:</strong> Managed sensitive legal records, documentation, and filing systems with high accuracy.</li>
-        <li><strong>Client Advocacy:</strong> Handled professional stakeholder inquiries, guiding clients to appropriate departments and managing correspondence.</li>
-        <li><strong>Administrative Support:</strong> Performed high-level data entry, document preparation, and appointment scheduling for court staff.</li>
-    </ul>
-</div>
+        <section id="education">
+            <h2>Education & Qualifications</h2>
+            <div class="education-grid">
+                <div class="edu-card">
+                    <div class="edu-header">
+                        <h3>Islamic University in Uganda</h3>
+                        <span class="year">2020 – 2024</span>
+                    </div>
+                    <p class="qualification">Bachelor of Laws (LLB)</p>
+                </div>
 
-<!-- Technical & Teaching Experience -->
-<div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; border-left: 5px solid #d4af37;">
-    <h3 style="margin-top: 0; color: #33475b;">Computer Instructor & Community Mentor</h3>
-    <p><strong>The Navigators Uganda</strong></p>
-    <p style="color: #666; font-style: italic;">5-Year Practical Teaching Experience</p>
-    <ul style="line-height: 1.8;">
-        <li><strong>Digital Literacy:</strong> Trained community members in the Microsoft Office Suite (Word, Excel, PowerPoint, Access) and productivity tools.</li>
-        <li><strong>Curriculum Development:</strong> Developed lesson plans and educational materials for Income Generation Activities (IGA) and community development.</li>
-        <li><strong>Leadership:</strong> Mentored participants to strengthen communication and leadership capacity, tracking individual learning progress.</li>
-        <li><strong>Program Coordination:</strong> Planned and coordinated training sessions to support sustainable community development.</li>
-    </ul>
-</div>
-<section id="experience">
-    <h2>Work Experience</h2>
-    
-    <!-- Divine Technology -->
-    <div class="card">
-        <h3>Divine Technology (2024 - 2025)</h3>
-        <p><strong>IT Consultant & Computer Specialist</strong></p>
-        <p>Provided technical consultation and computer services, focusing on system efficiency and digital problem-solving.</p>
+                <div class="edu-card">
+                    <div class="edu-header">
+                        <h3>Mbale Secondary School</h3>
+                        <span class="year">2018 – 2019</span>
+                    </div>
+                    <p class="qualification">Uganda Advanced Certificate of Education (UACE)</p>
+                    <p class="description">History, Entrepreneurship, C.R.E, and Subsidiary ICT.</p>
+                </div>
+
+                <div class="edu-card">
+                    <div class="edu-header">
+                        <h3>Muyembe High School</h3>
+                        <span class="year">2014 – 2017</span>
+                    </div>
+                    <p class="qualification">Uganda Certificate of Education (UCE)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="experience-section">
+            <h2>Career History</h2>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="exp-header">
+                        <h3>Volunteer Legal Assistant</h3>
+                        <span class="date">July 2025 – March 2026</span>
+                    </div>
+                    <p class="location">Bulambuli Chief Magistrate’s Court</p>
+                    <ul>
+                        <li>Gained hands-on experience in legal procedures, documentation, court operations and client interaction while supporting administrative and legal activities.</li>
+                        <li>Developed strong communication, professionalism, and Legal research skills within a court environment.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="exp-header">
+                        <h3>Legal Administrative Volunteer</h3>
+                        <span class="date">June 2025 – April 2026</span>
+                    </div>
+                    <p class="location">Bulambuli Chief Magistrate’s Court</p>
+                    <ul>
+                        <li>Coordinated daily front-office operations and supported court sessions.</li>
+                        <li>Managed sensitive legal documentation with high accuracy.</li>
+                        <li>Performed high-level data entry and appointment scheduling.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="exp-header">
+                        <h3>Computer Instructor & Mentor</h3>
+                        <span class="date">5-Year Practical Experience</span>
+                    </div>
+                    <p class="location">The Navigators Uganda</p>
+                    <ul>
+                        <li>Trained community members in Microsoft Office Suite and digital literacy.</li>
+                        <li>Developed curricula for Income Generation Activities (IGA).</li>
+                        <li>Mentored participants in leadership and communication skills.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="detailed-experience">
+            <h2>Detailed Assignments</h2>
+            
+            <div class="custom-exp-card" style="border-left: 5px solid #33475b;">
+                <h3 style="color: #33475b;">Legal Administrative Volunteer</h3>
+                <p><strong>Bulambuli Chief Magistrate’s Court</strong></p>
+                <p style="color: #666; font-style: italic; margin-bottom: 10px;">22 June 2025 – 03 April 2026</p>
+                <ul>
+                    <li><strong>Court Operations:</strong> Coordinated daily front-office operations and supported the smooth execution of court sessions and meetings.</li>
+                    <li><strong>Case Management:</strong> Managed sensitive legal records, documentation, and filing systems with high accuracy.</li>
+                    <li><strong>Client Advocacy:</strong> Handled professional stakeholder inquiries, guiding clients to appropriate departments and managing correspondence.</li>
+                    <li><strong>Administrative Support:</strong> Performed high-level data entry, document preparation, and appointment scheduling for court staff.</li>
+                </ul>
+            </div>
+
+            <div class="custom-exp-card" style="border-left: 5px solid #d4af37;">
+                <h3 style="color: #33475b;">Computer Instructor & Community Mentor</h3>
+                <p><strong>The Navigators Uganda</strong></p>
+                <p style="color: #666; font-style: italic; margin-bottom: 10px;">5-Year Practical Teaching Experience</p>
+                <ul>
+                    <li><strong>Digital Literacy:</strong> Trained community members in the Microsoft Office Suite (Word, Excel, PowerPoint, Access) and productivity tools.</li>
+                    <li><strong>Curriculum Development:</strong> Developed lesson plans and educational materials for Income Generation Activities (IGA) and community development.</li>
+                    <li><strong>Leadership:</strong> Mentored participants to strengthen communication and leadership capacity, tracking individual learning progress.</li>
+                    <li><strong>Program Coordination:</strong> Planned and coordinated training sessions to support sustainable community development.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="work-history">
+            <h2>Additional Experience & Certifications</h2>
+            <div class="work-grid">
+                <div class="card">
+                    <h3>Divine Technology (2024 - 2025)</h3>
+                    <p><strong>IT Consultant & Computer Specialist</strong></p>
+                    <p style="margin-top: 5px; color: #555;">Provided technical consultation and computer services, focusing on system efficiency and digital problem-solving.</p>
+                </div>
+
+                <div class="card">
+                    <h3>The Navigators Uganda (2013 - 2017)</h3>
+                    <p><strong>Certificate in Discipling for Development</strong></p>
+                    <p style="margin-top: 5px; color: #555;">Training included Health, Agriculture, Environment, Spiritual Development, and Computer Skills.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="languages" class="languages">
+            <h2>Language Proficiency</h2>
+            <table class="language-table">
+                <thead>
+                    <tr>
+                        <th>Language</th>
+                        <th>Spoken Proficiency</th>
+                        <th>Written Proficiency</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>English</td><td>Fluent</td><td>Excellent</td></tr>
+                    <tr><td>Lugisu</td><td>Fluent</td><td>Excellent</td></tr>
+                    <tr><td>Kiswahili</td><td>Good</td><td>Good</td></tr>
+                    <tr><td>Luganda</td><td>Good</td><td>Good</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="trainings">
+            <div class="extra-trainings">
+                <h3>Specialized Professional Training</h3>
+                <div class="training-tags">
+                    <span>Legal Research & Advisory</span>
+                    <span>HIV/AIDS & Suicide Intervention</span>
+                    <span>NGO Financial Management</span>
+                    <span>Emergency Planning & Management</span>
+                    <span>Leadership & Relationship Building</span>
+                </div>
+            </div>
+        </section>
+
     </div>
 
-    <!-- The Navigators Uganda -->
-    <div class="card">
-        <h3>The Navigators Uganda (2013 - 2017)</h3>
-        <p><strong>Certificate in Discipling for Development</strong></p>
-        <p>Training included Health, Agriculture, Environment, Spiritual Development, and Computer Skills.</p>
-    </div>
-</section>
-
-    
-
-    <!-- Finalized Contact Section -->
-<section id="contact" style="background-color: #f4f4f4; padding: 60px 20px; font-family: sans-serif;">
-    <div style="max-width: 800px; margin: auto;">
-        <h2 style="color: #33475b; margin-bottom: 30px;">Contact Me</h2>
-        
-        <form style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-            <div style="margin-bottom: 20px;">
-                <label style="display: block; color: #666; margin-bottom: 5px;">Name</label>
-                <input type="text" value="Priscilla Nekesa" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; background-color: #f9f9f9;">
-            </div>
-
-            <div style="margin-bottom: 20px;">
-                <label style="display: block; color: #666; margin-bottom: 5px;">Email</label>
-                <input type="email" value="nekpriscilla@gmail.com" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; background-color: #f9f9f9;">
-            </div>
-
-            <div style="margin-bottom: 20px;">
-                <label style="display: block; color: #666; margin-bottom: 5px;">WhatsApp / Phone</label>
-                <input type="text" value="+256787846903" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; background-color: #f9f9f9;">
-            </div>
-
-            <div style="margin-bottom: 20px;">
-                <label style="display: block; color: #666; margin-bottom: 5px;">Message</label>
-                <textarea style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; height: 120px; background-color: #f9f9f9;">Thanks for visiting my personal profile!</textarea>
-            </div>
-
-            <button type="button" style="width: 100%; background-color: #5ba4d5; color: white; padding: 15px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold;">Send Message</button>
-        </form>
-    </div>
-</section>
-
-
-
-        <div class="extra-trainings">
-            <h3>Specialized Professional Training</h3>
-            <div class="training-tags">
-                <span>Legal Research & Advisory</span>
-                <span>HIV/AIDS & Suicide Intervention</span>
-                <span>NGO Financial Management</span>
-                <span>Emergency Planning & Management</span>
-                <span>Leadership & Relationship Building</span>
-            </div>
+    <footer>
+        <p>&copy; 2026 Priscilla Nekesa. All rights reserved.</p>
+        <p class="footer-location">Location: Mbale City | WhatsApp: +256787846903</p>
+        <div class="footer-links">
+            <a href="#">Facebook</a> | 
+            <a href="#">Twitter</a> | 
+            <a href="#">LinkedIn</a>
         </div>
-    </div>
-</section>
+    </footer>
 
-<!-- Professional Footer -->
-<footer style="background-color: #33475b; color: white; padding: 40px 20px; text-align: center;">
-    <p style="margin-bottom: 10px;">&copy; 2026 Priscilla Nekesa. All rights reserved.</p>
-    <p style="font-size: 0.9rem; color: #b3b3b3;">Location: Mbale City | WhatsApp: +256787846903</p>
-    <div style="margin-top: 20px;">
-        <a href="#" style="color: #5ba4d5; margin: 0 10px; text-decoration: none;">Facebook</a> | 
-        <a href="#" style="color: #5ba4d5; margin: 0 10px; text-decoration: none;">Twitter</a> | 
-        <a href="#" style="color: #5ba4d5; margin: 0 10px; text-decoration: none;">LinkedIn</a>
-    </div>
-</footer>
-
+</body>
+</html>
